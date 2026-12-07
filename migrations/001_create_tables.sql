@@ -115,7 +115,7 @@ CREATE TABLE testdirectory.clinvar_events (
     -- so the backfill (Step B) can run; confirm which the spec intends.
 
     CONSTRAINT clinvar_events_action_chk                         -- [ADDED]
-        CHECK (action IN ('novel', 'update'))
+        CHECK (action IN ('novel', 'update', 'remove'))
 );
 
 -- [ADDED] Phase 1 looks up events per accession and polls unresolved ones.
