@@ -190,9 +190,9 @@ class TestGroupKey(TestDatabaseActionsBase):
 class TestGetPendingEvents(TestDatabaseActionsBase):
     pending = [
         {"event_id": 41, "clinvar_submission_id": "SUB123", "action": "novel",
-         "clinvar_accession_id": 7, "local_id": "uid_111", "accession_id": None},
+         "clinvar_accession_table_id": 7, "local_id": "uid_111", "accession_id": None},
         {"event_id": 42, "clinvar_submission_id": "SUB123", "action": "update",
-         "clinvar_accession_id": 9, "local_id": "uid_222", "accession_id": "SCV1"},
+         "clinvar_accession_table_id": 9, "local_id": "uid_222", "accession_id": "SCV1"},
     ]
 
     def test_sql_selects_unresolved_submitted_events(self):
@@ -203,7 +203,7 @@ class TestGetPendingEvents(TestDatabaseActionsBase):
         with self.subTest("joins events to their group"):
             self.assertIn("FROM testdirectory.clinvar_events e", sql)
             self.assertIn(
-                "JOIN testdirectory.clinvar_accession ca ON e.clinvar_accession_id = ca.id",
+                "JOIN testdirectory.clinvar_accession ca ON e.clinvar_accession_table_id = ca.id",
                 sql,
             )
 

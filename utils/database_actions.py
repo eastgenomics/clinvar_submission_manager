@@ -111,9 +111,9 @@ def get_pending_events(organisation_id: str, engine: Engine) -> list[dict[str, A
     """
     query = text(f"""
         SELECT e.id AS event_id, e.clinvar_submission_id, e.action,
-               ca.id AS clinvar_accession_id, ca.local_id, ca.accession_id
+               ca.id as clinvar_accession_table_id, ca.local_id, ca.accession_id
         FROM {SCHEMA}.clinvar_events e
-        JOIN {SCHEMA}.clinvar_accession ca ON e.clinvar_accession_id = ca.id
+        JOIN {SCHEMA}.clinvar_accession ca ON e.clinvar_accession_table_id = ca.id
         WHERE e.clinvar_status IS NULL
           AND e.clinvar_submission_id IS NOT NULL
           AND ca.organisation_id = :org_id
