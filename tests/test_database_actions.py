@@ -203,7 +203,7 @@ class TestGetPendingEvents(TestDatabaseActionsBase):
         with self.subTest("joins events to their group"):
             self.assertIn("FROM testdirectory.clinvar_events e", sql)
             self.assertIn(
-                "JOIN testdirectory.clinvar_accession ca ON e.clinvar_accession_table_id = ca.id",
+                "JOIN testdirectory.clinvar_accession ca ON e.clinvar_accession_id = ca.id",
                 sql,
             )
 
