@@ -18,8 +18,6 @@ Invariants enforced here (see build-prompt "Invariants"):
     * Nothing writes to testdirectory.inca.
 """
 
-from __future__ import annotations
-
 import json
 import logging
 import uuid
